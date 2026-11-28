@@ -27,6 +27,8 @@ async function loadNews() {
   if (!container || !status) return;
   const welcomePost = container.querySelector('[data-welcome-post]');
   const localPosts = [...container.querySelectorAll('[data-local-news]')];
+  // Apply the six-post limit immediately, including when GitHub news is unavailable.
+  setupNewsExpansion(container);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
