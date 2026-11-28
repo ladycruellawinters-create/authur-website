@@ -11,7 +11,7 @@ Static author website for C. T. Winters, hosted on GitHub Pages at https://www.c
 - `sorting-quiz.html`: Mynydd Draig house quiz and shareable results.
 - `cedar-quiz.html`: Cedar Hollow creature quiz.
 - `acceptance-letter.html`: personalised, browser-only Mynydd Draig acceptance letter and printing.
-- `bookmarks.html`: four cover-inspired bookmark downloads and printing.
+- `bookmarks.html`: five cover-inspired bookmark downloads and printing.
 - `olive-and-adder.html`: fictional English/Ancient Greek diner menu.
 
 The homepage Reader extras section links to the playlist, bookmarks, both quizzes and acceptance letter. The main navigation on active pages links back to that section. Legacy feature URLs redirect to the remaining extras or relevant lore, without loading external widgets or scheduled content.
