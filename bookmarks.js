@@ -5,15 +5,23 @@ const selectionStatus = document.querySelector('#bookmark-selection-status');
 function updateBookmarkSelection() {
   const selected = bookmarkChoices.filter(choice => choice.checked);
   sheets.replaceChildren();
-  for (let index = 0; index < selected.length; index += 3) {
-    const sheet = document.createElement('section');
-    sheet.className = 'bookmark-print-page';
-    for (const choice of selected.slice(index, index + 3)) {
-      const image = choice.closest('.bookmark-card').querySelector('img').cloneNode();
-      image.loading = 'eager';
-      sheet.append(image);
+  for (const collection of document.querySelectorAll('.bookmark-collection')) {
+    const group = selected.filter(choice => collection.contains(choice));
+    for (let index = 0; index < group.length; index += 3) {
+      const sheet = document.createElement('section');
+      sheet.className = 'bookmark-print-page';
+      const heading = document.createElement('h2');
+      heading.textContent = collection.dataset.series;
+      const row = document.createElement('div');
+      row.className = 'bookmark-print-row';
+      for (const choice of group.slice(index, index + 3)) {
+        const image = choice.closest('.bookmark-card').querySelector('img').cloneNode();
+        image.loading = 'eager';
+        row.append(image);
+      }
+      sheet.append(heading, row);
+      sheets.append(sheet);
     }
-    sheets.append(sheet);
   }
   selectionStatus.textContent = `${selected.length} bookmark${selected.length === 1 ? '' : 's'} selected.`;
   printButton.disabled = selected.length === 0;
