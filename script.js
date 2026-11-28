@@ -46,11 +46,14 @@ async function loadNews() {
       if (batch.length < 100) break;
       page++;
     }
+    // Keep retired website features out of older externally hosted announcements.
+    const retiredFeatureNews = /news[\s-]*letter|guest[\s-]*book|commentbox|cusdis|cedar hollow chronicle|(?:cedar hollow )?community board|(?:mynydd draig |school |student )notice[\s-]*board|step inside twilight books|(?:cedar-board|school-board|cedar-chronicle|twilight-books)\.html/i;
     const posts = issues.filter(issue =>
       !issue.pull_request && issue.state === 'open' &&
       issue.user?.login?.toLowerCase() === owner &&
       typeof issue.title === 'string' && /^\[news\]\s*\S/i.test(issue.title) &&
-      !Number.isNaN(Date.parse(issue.created_at))
+      !Number.isNaN(Date.parse(issue.created_at)) &&
+      !retiredFeatureNews.test(issue.title + '\n' + (typeof issue.body === 'string' ? issue.body : ''))
     );
     const fragment = document.createDocumentFragment();
     for (const post of posts) {
