@@ -24,7 +24,7 @@ Serve this directory with any static HTTP server, such as `python -m http.server
 
 Most visible copy is authored directly in HTML. Preserve the author’s exact approved blurbs and spellings, and avoid inventing release dates or progress. The writing desk distinguishes chapters plotted from chapters drafted. Confirmed publication dates live in each relevant card's `<time datetime>` element.
 
-`writing-desk.js` hides a writing project once its confirmed publication date has passed in Europe/London, retaining it throughout release day. Vampire leaves on 26 June 2027, Witch on 26 July 2027, and Werewolf on 26 August 2027. Undated projects remain visible; remaining cards fill the grid. The page checks on load, every minute and when a reader returns to the tab. Bookshelf cards and other page content are unaffected. `tests/writing-desk.test.cjs` checks release-day and clock-change boundaries.
+`writing-desk.js` hides a writing project once its confirmed publication date has passed in Europe/London, retaining it throughout release day. Undated projects remain visible; remaining cards fill the grid. The page checks on load, every minute and when a reader returns to the tab. Bookshelf cards and other page content are unaffected. `tests/writing-desk.test.cjs` checks release-day and clock-change boundaries.
 
 The bookshelf uses a fixed row gap to keep additional rows clear of the note below. Original covers are displayed without cropping at a maximum width of 310px. Update image dimensions and cache-version parameters when replacing artwork. The author’s latest Werewolf and Archon covers are stored in `assets/`.
 
